@@ -1,4 +1,3 @@
-from dataclasses import dataclass
 from datetime import datetime
 
 
@@ -6,13 +5,14 @@ class ValidationError(Exception):
     pass
 
 
-@dataclass
 class Doctor:
-    id: int
-    name: str
-    specialty: str
-    shift_start: str
-    shift_end: str
+    def __init__(self, id: int, name: str, specialty: str,
+                 shift_start: str, shift_end: str):
+        self.id = id
+        self.name = name
+        self.specialty = specialty
+        self.shift_start = shift_start
+        self.shift_end = shift_end
 
     def works_at(self, moment):
         start = datetime.strptime(self.shift_start, "%I:%M %p").time()
@@ -20,11 +20,11 @@ class Doctor:
         return start <= moment.time() < end
 
 
-@dataclass
 class Patient:
-    name: str
-    phone: str
-    birth_year: int
+    def __init__(self, name: str, phone: str, birth_year: int):
+        self.name = name
+        self.phone = phone
+        self.birth_year = birth_year
 
     def validate(self):
         if not self.name.strip():
@@ -35,13 +35,14 @@ class Patient:
             raise ValidationError("Wrong birth year")
 
 
-@dataclass
 class Appointment:
-    id: int
-    doctor_id: int
-    patient_id: int
-    slot_time: str
-    status: str
+    def __init__(self, id: int, doctor_id: int, patient_id: int,
+                 slot_time: str, status: str):
+        self.id = id
+        self.doctor_id = doctor_id
+        self.patient_id = patient_id
+        self.slot_time = slot_time
+        self.status = status
 
     @property
     def time(self):
