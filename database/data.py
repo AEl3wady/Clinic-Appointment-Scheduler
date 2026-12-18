@@ -6,7 +6,7 @@ BASE = Path(__file__).parent
 DOCTORS = [
     ("Ahmed Elewady", "Children", "9:00 AM", "5:00 PM"),
     ("Ahmed Esawy", "Children", "11:00 AM", "8:00 PM"),
-    ("Ahmed Shehta", "Children", "2:00 PM", "9:00 PM"),
+    ("Ahmed Abo Shehata", "Children", "2:00 PM", "9:00 PM"),
 ]
 
 
